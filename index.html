@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NebulaChat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Splash Screen -->
+<div id="splash">
+  <h1 id="splash-text">NebulaCHAT</h1>
+</div>
+<!-- Login Screen -->
+  <div class="login" id="login">
+    <h2>Join a Room</h2>
+    <form onsubmit="enterRoom(); return false;">
+      <div class="input">
+        <input type="text" required id="username" placeholder="Enter username">
+      </div>
+      <div class="input">
+        <input type="text" id="room" placeholder="Enter room">
+      </div>
+      <button class="log-btn">Join</button>
+    </form>
+  </div>
+
+  <!-- Main Chat Screen -->
+  <div id="main">
+    
+    <h2>The Instant Chat Arena</h2>
+    <div class="chat-container">
+      <div id="chat-box"></div>
+      <div id="sidebar">
+        <h3 id="member-count">Members: 0</h3>
+        <ul id="member-list"></ul>
+        <button id="logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="message" placeholder="Type a message" 
+             onkeydown="if(event.key==='Enter'){sendMessage();}">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
